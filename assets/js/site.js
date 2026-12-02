@@ -41,7 +41,7 @@ export function watchReveal(scope = document) {
 }
 watchReveal();
 
-// počítadla (data-count="16")
+// počítadla (data-count="15")
 const counters = document.querySelectorAll('[data-count]');
 if (counters.length) {
   const run = (el) => {

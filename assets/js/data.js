@@ -38,12 +38,6 @@ export const CHEESES = [
     fact: 'Jmenuje se podle nizozemského města Gouda, kde se s ní odedávna obchodovalo.',
   },
   {
-    id: 'fancy-gouda', name: 'Fancy Gouda', milk: 'kravske', countries: ['nl'], price: 76, allergens: [7],
-    img: '03-fancy-gouda.svg', photo: '/assets/img/syry/foto/fancy-gouda.jpg',
-    text: 'Gouda pro ty, kdo chtějí něco navíc. Plnější a výraznější chuť než u klasické goudy.',
-    fact: '',
-  },
-  {
     id: 'irsky-cheddar', name: 'Irský cheddar', milk: 'kravske', countries: ['gb'], price: 69, allergens: [7],
     img: '04-irsky-cheddar.svg', photo: '/assets/img/syry/foto/irsky-cheddar.jpg',
     text: 'Přesně ten typ sýra, který je ideální na vaření.',
