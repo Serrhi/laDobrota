@@ -42,7 +42,7 @@ HEAD = """<!doctype html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{site}{path}">
 <meta property="og:image" content="{site}/assets/img/og.png">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -54,7 +54,7 @@ HEAD = """<!doctype html>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 <header class="site-header">
   <div class="wrap site-header__in">
-    <a class="brand" href="/" aria-label="La Dobrota – domů"><img class="brand__mark" src="/assets/img/logo-mark.svg" alt="" width="47" height="42"><img class="brand__name" src="/assets/img/logo-name-syrarna.svg" alt="La Dobrota – sýrárna" width="142" height="36"></a>
+    <a class="brand" href="/" aria-label="La Dobrota – domů"><img class="brand__mark" src="/assets/img/logo-mark.webp" alt="" width="249" height="220"><img class="brand__name" src="/assets/img/logo-name.webp" alt="La Dobrota – sýrárna" width="520" height="146"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu"><span></span><span></span></button>
     <nav class="nav" id="menu" aria-label="Hlavní menu">
       <a href="/">Domů</a>
@@ -71,7 +71,7 @@ HEAD = """<!doctype html>
 FOOT = """</main>
 <footer class="site-footer">
   <div class="wrap site-footer__in">
-    <img class="site-footer__logo" src="/assets/img/logo-full.svg" alt="La Dobrota – sýrárna" width="168" height="148" loading="lazy">
+    <img class="site-footer__logo" src="/assets/img/logo-full.webp" alt="La Dobrota – sýrárna" width="560" height="589" loading="lazy">
     <div>
       <h2>Kontakt</h2>
       <ul>

@@ -7,7 +7,7 @@ if (team) {
     const n = String(i + 1).padStart(2, '0');
     const photo = m.photo
       ? `<img class="real" src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">`
-      : `<span>${n}</span><img class="ph" src="/assets/img/logo-mark.svg" alt="" width="84" height="76">`;
+      : `<span>${n}</span><img class="ph" src="/assets/img/logo-mark.webp" alt="" width="249" height="220">`;
     return `<li class="member reveal" data-d="${i % 6}">
       <div class="member__photo">${photo}</div>
       <div><div class="member__name">${esc(m.name || 'Představíme se brzy')}</div>

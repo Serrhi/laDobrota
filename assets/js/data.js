@@ -39,7 +39,7 @@ export const CHEESES = [
   },
   {
     id: 'fancy-gouda', name: 'Fancy Gouda', milk: 'kravske', countries: ['nl'], price: 76, allergens: [7],
-    img: '03-fancy-gouda.svg', photo: '',
+    img: '03-fancy-gouda.svg', photo: '/assets/img/syry/foto/fancy-gouda.jpg',
     text: 'Gouda pro ty, kdo chtějí něco navíc. Plnější a výraznější chuť než u klasické goudy.',
     fact: '',
   },
@@ -75,7 +75,7 @@ export const CHEESES = [
   },
   {
     id: 'emental', name: 'Ementál', milk: 'kravske', countries: ['fr'], price: 55, allergens: [7],
-    img: '09-emental.svg', photo: '',
+    img: '09-emental.svg', photo: '/assets/img/syry/foto/emental.jpg',
     text: 'Francouzský sýr s typickými oky, pružnou strukturou a příjemně jemnou chutí s lehce nasládlým a oříškovým nádechem.',
     fact: 'Oka vznikají při zrání: bakterie uvolňují oxid uhličitý a bublinky v těstě zůstanou.',
   },

@@ -3,10 +3,11 @@ import { createCheese } from './cheese3d.js';
 import { CHEESES, MILK, COUNTRIES, cheeseImg, countryNames } from './data.js';
 import { replay } from './site.js';
 
-// ----- 3D bochník a zlaté body -----
+// ----- 3D bochník a očíslovaná fakta -----
+// where/a/b = místo bodu na sýru (nahoře, na boku, na dílku)
 const FACTS = [
-  { where: 'top', a: 3.55, b: 0.52, q: 'Proč má sýr díry?', text: 'Při zrání vzniká v těstě oxid uhličitý. Bublinky nemají kudy ven, a tak v sýru zůstanou jako oka.' },
-  { where: 'side', a: 2.95, b: -0.05, q: 'Kolik mléka je v sýru?', text: 'Na jeden kilogram tvrdého sýra je potřeba zhruba deset litrů mléka.' },
+  { where: 'top', a: 3.7, b: 0.22, q: 'Proč má sýr díry?', text: 'Při zrání vzniká v těstě oxid uhličitý. Bublinky nemají kudy ven, a tak v sýru zůstanou jako oka.' },
+  { where: 'side', a: 2.95, b: 0, q: 'Kolik mléka je v sýru?', text: 'Na jeden kilogram tvrdého sýra je potřeba zhruba deset litrů mléka.' },
   { where: 'wedge', a: 0, b: 0.5, q: 'Proč sýr zraje?', text: 'Zráním se mění chuť i vůně. Čím déle sýr zraje, tím je výraznější.' },
 ];
 
@@ -14,35 +15,26 @@ const stage = document.getElementById('stage');
 const canvas = document.getElementById('cheese');
 const fact = document.getElementById('fact');
 const cut = document.getElementById('cut');
-const spots = [...stage.querySelectorAll('.spot')];
+const tabs = [...fact.querySelectorAll('.fact__tab')];
 
 if (canvas && canvas.getContext) {
-  const cheese = createCheese(canvas, {
+  let cheese = null;
+  const show = (i, turn = true) => {
+    tabs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    fact.querySelector('.fact__q').textContent = FACTS[i].q;
+    fact.querySelector('.fact__a').textContent = FACTS[i].text;
+    replay(fact, 'is-flash');
+    replay(tabs[i], 'is-pop');
+    if (cheese) cheese.select(i, turn);
+  };
+  cheese = createCheese(canvas, {
     host: stage,
-    onFrame(api) {
-      spots.forEach((btn, i) => {
-        const f = FACTS[i];
-        const p = api.spot(f.where, f.a, f.b);
-        btn.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
-        btn.classList.toggle('is-hidden', !p.visible);
-      });
-    },
+    markers: FACTS,
+    onPick: (i) => show(i, false),
     onWedge(open) { cut.textContent = open ? 'Vrátit dílek' : 'Ukrojit dílek'; cut.setAttribute('aria-pressed', String(open)); },
   });
   stage.classList.add('is-live');
-
-  const show = (i, turn) => {
-    spots.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-    fact.querySelector('.fact__q').textContent = FACTS[i].q;
-    fact.querySelector('.fact__a').textContent = FACTS[i].text;
-    replay(fact, 'is-swap');
-    if (turn && FACTS[i].where === 'side') cheese.face(FACTS[i].a);
-    if (turn && FACTS[i].where === 'wedge') cheese.face(cheese.WEDGE_AT);
-  };
-  spots.forEach((btn, i) => {
-    btn.addEventListener('click', () => show(i, true));
-    btn.addEventListener('focus', () => { if (btn.classList.contains('is-hidden')) show(i, true); });
-  });
+  tabs.forEach((btn, i) => btn.addEventListener('click', () => show(i, true)));
   cut.addEventListener('click', () => cheese.toggleWedge());
 }
 

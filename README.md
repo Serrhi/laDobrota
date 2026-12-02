@@ -39,8 +39,8 @@ python3 tools/build.py
 
 ## Что откуда
 
-- Логотип, цвета и контакты — с визитки (`research/brand/`).
+- Логотип — из присланного файла, фон убран, цвет сохранён (`research/brand/logo-2026-transparent.png`); контакты — с визитки.
 - Шрифты Cormorant Garamond и Manrope лежат в `assets/fonts/`, лицензия SIL Open Font License.
-- Фотографии 14 сыров взяты из магазина www.syrydomu.cz (`assets/img/syry/foto/`), на странице каталога стоит подпись об этом. Fancy Gouda и Ementál там не нашлись, у них остались собственные рисунки (`research/ilustrace/generate.py`).
+- Фотографии сыров взяты из магазина www.syrydomu.cz (`assets/img/syry/foto/`), на странице каталога стоит подпись об этом. «Fancy Gouda» в магазине нет: для неё взято фото сыра Old Rotterdam, единственной гауды с той же ценой 76 Kč. Рисунки в `assets/img/syry/*.svg` остались запасным вариантом.
 - Контуры карты — Natural Earth, общественное достояние (`research/mapa/build_map.js`).
 - `research/` — отчёты по сайтам-примерам, каталог и макет. На самом сайте эта папка не показывается (`_redirects`).
