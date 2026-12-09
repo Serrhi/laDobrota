@@ -124,7 +124,7 @@ export function createCheese(canvas, opts = {}) {
     for (const hd of sideHoles) {
       if (hd.t < a0 + hd.s + 0.05 || hd.t > a1 - hd.s - 0.05) continue;
       const L = light(Math.cos(hd.t), 0, Math.sin(hd.t));
-      if (L.facing <= 0.1) continue;
+      if (L.facing <= 0) continue;
       const rim = ring(22, (u) => P(hd.t + hd.s * Math.cos(u), hd.y + hd.s * Math.sin(u)));
       const floor = ring(22, (u) => P(hd.t + hd.s * 0.84 * Math.cos(u), hd.y + hd.s * 0.84 * Math.sin(u), R - DEPTH));
       items.push({ z: P(hd.t, hd.y)[2] + 0.03, draw: () => hole(rim, floor, L.k) });
@@ -136,10 +136,10 @@ export function createCheese(canvas, opts = {}) {
       const q = [C(H / 2), P(cut.a, H / 2), P(cut.a, -H / 2), C(-H / 2)];
       const ux = Math.cos(cut.a), uz = Math.sin(cut.a);
       const on = (rr, y, d) => proj(ux * rr + ox - cut.n[0] * d, y, uz * rr + oz - cut.n[2] * d);
-      const holes = L.facing > 0.22 ? CUT_HOLES.map((hd) => [
+      const holes = CUT_HOLES.map((hd) => [
         ring(20, (u) => on(hd.rr + hd.s * Math.cos(u), hd.y + hd.s * Math.sin(u), 0)),
         ring(20, (u) => on(hd.rr + hd.s * 0.84 * Math.cos(u), hd.y + hd.s * 0.84 * Math.sin(u), DEPTH)),
-      ]) : [];
+      ]);
       items.push({ z: (q[0][2] + q[2][2]) / 2 - 0.02, draw: () => {
         path(q); ctx.fillStyle = rgb(COL.cut, L.k); ctx.fill();
         const b = bounds(q); const g = ctx.createLinearGradient(0, b[1], 0, b[3]);
