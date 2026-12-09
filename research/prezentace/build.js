@@ -60,7 +60,7 @@ async function icon(Comp, hex) {
     title: 'OBSAH', background: { color: BG }, slideNumber: num,
     objects: [
       { text: { text: 'LA DOBROTA · SÝRÁRNA', options: { x: 0.7, y: 6.92, w: 5, h: 0.3, fontSize: 10, color: MUTED, charSpacing: 4, margin: 0 } } },
-      { image: { path: path.join(IMG, 'mark.png'), x: 11.86, y: 0.42, w: 0.77, h: 0.68 } },
+      { image: { path: path.join(IMG, 'mark-vcelky.png'), x: 11.58, y: 0.36, w: 1.05, h: 0.796 } },
       { placeholder: { options: { name: 'body', type: 'body', x: 0.7, y: 0.5, w: 10.8, h: 0.32, fontSize: 12, bold: true, color: GOLD, charSpacing: 6, valign: 'middle', margin: 0 }, text: '' } },
       { placeholder: { options: { name: 'title', type: 'title', x: 0.7, y: 0.88, w: 10.8, h: 0.95, align: 'left', fontSize: 38, color: IVORY, valign: 'middle', margin: 0 }, text: '' } },
     ],
@@ -243,7 +243,7 @@ async function icon(Comp, hex) {
   // ---------- 9 · Závěr ----------
   pres.addSection({ title: 'Závěr' });
   s = add('ZAVER', 'Závěr');
-  s.addImage({ path: path.join(IMG, 'mark.png'), x: 5.17, y: 0.95, w: 3.0, h: 2.65, objectName: 'Znak La Dobrota', altText: 'Bochník sýra z loga La Dobrota' });
+  s.addImage({ path: path.join(IMG, 'mark-vcelky.png'), x: 4.865, y: 0.9, w: 3.6, h: 2.729, objectName: 'Znak La Dobrota', altText: 'Bochník sýra se dvěma včelkami z loga La Dobrota' });
   s.addText([{ text: 'Dobrota, která ' }, { text: 'zraje', options: { italic: true, color: GOLD } }], { placeholder: 'title' });
   s.addShape(pres.ShapeType.rect, { x: 6.115, y: 5.25, w: 1.1, h: 0.025, fill: { color: GOLD }, line: { color: GOLD, width: 0 }, objectName: 'Linka pod heslem' });
   T(s, 'ladobrota.pages.dev   ·   Instagram @fif_ladobrota', { x: 1.0, y: 5.55, w: 11.33, h: 0.45, align: 'center', fontSize: 18, color: MUTED, objectName: 'Kontakty' });
