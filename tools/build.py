@@ -57,7 +57,7 @@ HEAD = """<!doctype html>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
 <header class="site-header">
   <div class="wrap site-header__in">
-    <a class="brand" href="/" aria-label="La Dobrota – domů"><img class="brand__mark" src="/assets/img/logo-mark.webp" alt="" width="249" height="220"><img class="brand__name" src="/assets/img/logo-name.webp" alt="La Dobrota – sýrárna" width="520" height="146"></a>
+    <a class="brand" href="/" aria-label="La Dobrota – domů"><img class="brand__mark" src="/assets/img/logo-mark.webp?v=2" alt="" width="403" height="300"><img class="brand__name" src="/assets/img/logo-name.webp" alt="La Dobrota – sýrárna" width="520" height="146"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otevřít menu"><span></span><span></span></button>
     <nav class="nav" id="menu" aria-label="Hlavní menu">
       <a href="/">Domů</a>

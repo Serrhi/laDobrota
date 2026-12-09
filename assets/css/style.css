@@ -111,7 +111,7 @@ button { font: inherit; color: inherit; }
 .site-header.is-stuck { border-bottom-color: var(--line-soft); }
 .site-header__in { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 12px; min-height: 48px; color: var(--gold); }
-.brand__mark { height: 48px; width: auto; transition: transform 0.5s var(--ease); }
+.brand__mark { height: 62px; width: auto; transition: transform 0.5s var(--ease); }
 .brand:hover .brand__mark { transform: rotate(-8deg) scale(1.06); }
 .brand__name { height: 42px; width: auto; }
 .nav { display: flex; align-items: center; gap: 34px; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; }
