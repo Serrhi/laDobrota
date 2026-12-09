@@ -112,7 +112,7 @@ async function icon(Comp, hex) {
   // ---------- 2 · Kdo jsme ----------
   s = add('OBSAH', 'Úvod');
   head(s, 'KDO JSME', 'Dvanáct studentů, jedna sýrárna');
-  [['12', 'studentů v týmu'], ['15', 'sýrů v nabídce'], ['8', 'zemí Evropy']].forEach(([n, label], i) => {
+  [['12', 'studentů v týmu'], ['15', 'sýrů v nabídce'], ['9', 'zemí Evropy']].forEach(([n, label], i) => {
     const x = 0.7 + i * 4.1;
     const names = [`Číslo ${n}`, `Popisek ${n}`];
     if (i) names.unshift(hair(s, x - 0.35, 2.5, 1.35, `Dělicí linka ${i}`));
@@ -120,7 +120,7 @@ async function icon(Comp, hex) {
     T(s, label, { x, y: 3.5, w: 3.5, h: 0.4, fontSize: 18, color: IVORY, objectName: `Popisek ${n}` });
     cue('rise', names, 260);
   });
-  const tiles = [['gouda', 'Gouda', 'Holandsko'], ['manchego-dop', 'Manchego', 'Španělsko'], ['karamelovy-syr', 'Karamelový sýr', 'Norsko'], ['camembert', 'Camembert', 'Francie'], ['kozi-syr-s-medem', 'Kozí sýr s medem', 'Holandsko']];
+  const tiles = [['gouda', 'Kravská gouda', 'Holandsko'], ['manchego-dop', 'Manchego', 'Španělsko'], ['karamelovy-syr', 'Karamelový sýr', 'Norsko'], ['camembert', 'Camembert', 'Francie'], ['kozi-syr-s-medem', 'Kozí sýr s medem', 'Holandsko']];
   clock += 150;
   tiles.forEach(([file, name, land], i) => {
     const x = 0.7 + i * 2.4325;
@@ -128,7 +128,7 @@ async function icon(Comp, hex) {
     T(s, [{ text: name, options: { bold: true, color: IVORY, fontSize: 14, breakLine: true } }, { text: land, options: { color: MUTED, fontSize: 12 } }], { x, y: 5.98, w: 2.2, h: 0.55, fontSize: 14, objectName: `Popis – ${name}` });
     cue('rise', [`Fotka – ${name}`, `Popis – ${name}`], 170);
   });
-  s.addNotes('Je nás dvanáct. Do nabídky jsme vybrali patnáct sýrů z osmi zemí Evropy: kravské, ovčí i kozí.\nOd holandské goudy přes španělské Manchego až po norský sýr, který chutná jako karamel.\nNechtěli jsme prodávat „prostě sýr“. Chtěli jsme, aby každý náš sýr měl příběh.');
+  s.addNotes('Je nás dvanáct. Do nabídky jsme vybrali patnáct sýrů z devíti zemí Evropy: kravské, ovčí i kozí.\nOd holandské goudy přes španělské Manchego až po norský sýr, který chutná jako karamel.\nNechtěli jsme prodávat „prostě sýr“. Chtěli jsme, aby každý náš sýr měl příběh.');
 
   // ---------- 3 · Co už máme hotové ----------
   pres.addSection({ title: 'Co máme' });

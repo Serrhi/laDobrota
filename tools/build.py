@@ -13,7 +13,7 @@ SITE = "https://ladobrota.pages.dev"
 # soubor s obsahem, výstup, adresa, titulek, popis, skript stránky
 PAGE_LIST = [
     ("index.html", "index.html", "/", "La Dobrota – sýrárna | Dobrota, která zraje",
-     "La Dobrota je studentská fiktivní firma z Mostu. Patnáct sýrů z osmi zemí Evropy a tři medy, otočný 3D bochník, mapa sýrů a sýrový kvíz.", "home.js"),
+     "La Dobrota je studentská fiktivní firma z Mostu. Patnáct sýrů z devíti zemí Evropy a tři medy, otočný 3D bochník, mapa sýrů a sýrový kvíz.", "home.js"),
     ("syry.html", "syry/index.html", "/syry/", "Naše sýry – La Dobrota",
      "Katalog sýrárny La Dobrota: patnáct kravských, ovčích a kozích sýrů. U každého chuť, původ, alergeny a katalogová cena.", "syry.js"),
     ("medy.html", "medy/index.html", "/medy/", "Naše medy – La Dobrota",

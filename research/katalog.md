@@ -73,18 +73,25 @@
    Строки «Víš, že…» у мёдов написаны для сайта (кристаллизация, что такое medovice, сколько цветов нужно на килограмм), в каталоге их нет.
 3. **Цены сыров** на сайте теперь с единицей «Kč / 100 g», как в каталоге.
 
-### Расхождения каталога с сайтом, которые НЕ тронуты (ждут решения владельца)
+### Приведено к каталогу по решению владельца (09. 12. 2026)
 
-| Сыр | В каталоге Canva | На сайте (по рукописным листам) |
+| Сыр | Было на сайте | Стало (как в каталоге) |
 | --- | --- | --- |
-| Kaškaval | флаг Болгарии | Holandsko |
-| Kozí sýr s lanýžem | флаг Италии | Holandsko |
-| Raclette | флаг Франции | Švýcarsko, Francie |
-| Gouda | «Kravská gouda» | «Gouda» |
-| Ementál | «Ementál francouzský», в описании «s praženou strukturou» (похоже на опечатку вместо «pružnou») | «Ementál», «pružnou strukturou» |
-| Ovčí farmářský sýr | «Farmářský sýr» (в разделе Ovčí sýry) | «Ovčí farmářský sýr» |
+| Kaškaval | Holandsko | Bulharsko |
+| Kozí sýr s lanýžem | Holandsko | Itálie |
+| Gouda | «Gouda» | «Kravská gouda» |
+| Ementál | «Ementál» | «Ementál francouzský» |
+| Ovčí farmářský sýr | «Ovčí farmářský sýr» | «Farmářský sýr» |
 
-Если поменять страну у Kaškaval на Болгарию, стран станет девять, и число «8 zemí» придётся менять на сайте, в презентации и в видео.
+Стран теперь **девять**: Holandsko, Francie, Švýcarsko, Velká Británie, Norsko, Česká republika, Itálie, Španělsko, Bulharsko. Число «9 zemí» стоит на сайте и в презентации; на карте появилась Болгария.
+
+Оставлено как было:
+
+- **Raclette** — на сайте «Švýcarsko, Francie» (в каталоге флаг Франции, а в тексте «švýcarská specialita»); именно со Швейцарией получается девять стран.
+- **Manchego DOP** — в каталоге «Manchego Dop»; DOP — аббревиатура, на сайте прописными.
+- **Ementál** — в каталоге «s praženou strukturou»; на сайте «pružnou», как на рукописном листе.
+- **Описания** сыров на сайте — прежние, с рукописных листов (в каталоге они короче).
+- **Видео** — в нём по-прежнему «z osmi zemí» и «karamelový brunost»; его нужно переозвучить и пересобрать отдельно.
 
 ### Замечания
 

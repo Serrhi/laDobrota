@@ -63,6 +63,7 @@ const topojson = require('topojson-client');
     203: { key: 'cz', name: 'Česká republika', at: [15.4, 49.8] },
     380: { key: 'it', name: 'Itálie', at: [12.4, 43.0] },
     724: { key: 'es', name: 'Španělsko', at: [-3.6, 40.2] },
+    100: { key: 'bg', name: 'Bulharsko', at: [25.3, 42.7] },
   };
 
   let land = '';
@@ -78,7 +79,7 @@ const topojson = require('topojson-client');
       land += featurePath(f, 1.1, 30);
     }
   }
-  const order = ['nl', 'fr', 'ch', 'gb', 'no', 'cz', 'it', 'es'];
+  const order = ['nl', 'fr', 'ch', 'gb', 'no', 'cz', 'it', 'es', 'bg'];
   chosen.sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
   const data = { width: W, height: H, land, countries: chosen };
   fs.writeFileSync(path.join(out, 'europa.json'), JSON.stringify(data));

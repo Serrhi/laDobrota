@@ -19,8 +19,9 @@ export const COUNTRIES = {
   cz: { name: 'Česká republika', from: 'z České republiky', code: 'CZ', x: 62.54, y: 60.66 },
   it: { name: 'Itálie', from: 'z Itálie', code: 'IT', x: 57.84, y: 78.92 },
   es: { name: 'Španělsko', from: 'ze Španělska', code: 'ES', x: 26.27, y: 83.46 },
+  bg: { name: 'Bulharsko', from: 'z Bulharska', code: 'BG', x: 82.36, y: 77.05 },
 };
-export const COUNTRY_ORDER = ['nl', 'fr', 'ch', 'gb', 'no', 'cz', 'it', 'es'];
+export const COUNTRY_ORDER = ['nl', 'fr', 'ch', 'gb', 'no', 'cz', 'it', 'es', 'bg'];
 
 // price = katalogová cena s DPH v Kč za 100 g; photo = cesta k fotce (když je prázdná, použije se ilustrace img)
 // Fotografie pocházejí z www.syrydomu.cz, karamelový sýr z našeho katalogu.
@@ -32,7 +33,7 @@ export const CHEESES = [
     fact: '',
   },
   {
-    id: 'gouda', name: 'Gouda', milk: 'kravske', countries: ['nl'], price: 49, allergens: [7],
+    id: 'gouda', name: 'Kravská gouda', milk: 'kravske', countries: ['nl'], price: 49, allergens: [7],
     img: '02-gouda.svg', photo: '/assets/img/syry/foto/gouda.jpg',
     text: 'Sýr, který má chuť a pořád si zachovává svou krémovost a přístupnost.',
     fact: 'Jmenuje se podle nizozemského města Gouda, kde se s ní odedávna obchodovalo.',
@@ -62,13 +63,13 @@ export const CHEESES = [
     fact: 'Pochází z Normandie a jmenuje se podle vesnice Camembert.',
   },
   {
-    id: 'kaskaval', name: 'Kaškaval', milk: 'kravske', countries: ['nl'], price: 189, allergens: [7],
+    id: 'kaskaval', name: 'Kaškaval', milk: 'kravske', countries: ['bg'], price: 189, allergens: [7],
     img: '08-kaskaval.svg', photo: '/assets/img/syry/foto/kaskaval.jpg',
     text: 'Tradiční balkánský polotvrdý sýr. Je ideální jak pro studenou kuchyni, tak i pro tepelnou úpravu.',
     fact: 'Na Balkáně se kaškaval často obaluje a smaží.',
   },
   {
-    id: 'emental', name: 'Ementál', milk: 'kravske', countries: ['fr'], price: 55, allergens: [7],
+    id: 'emental', name: 'Ementál francouzský', milk: 'kravske', countries: ['fr'], price: 55, allergens: [7],
     img: '09-emental.svg', photo: '/assets/img/syry/foto/emental.jpg',
     text: 'Francouzský sýr s typickými oky, pružnou strukturou a příjemně jemnou chutí s lehce nasládlým a oříškovým nádechem.',
     fact: 'Oka vznikají při zrání: bakterie uvolňují oxid uhličitý a bublinky v těstě zůstanou.',
@@ -80,7 +81,7 @@ export const CHEESES = [
     fact: 'Vyrábí se dlouhým vařením syrovátky se smetanou, při kterém mléčný cukr zkaramelizuje.',
   },
   {
-    id: 'ovci-farmarsky-syr', name: 'Ovčí farmářský sýr', milk: 'ovci', countries: ['cz'], price: 79, allergens: [7],
+    id: 'ovci-farmarsky-syr', name: 'Farmářský sýr', milk: 'ovci', countries: ['cz'], price: 79, allergens: [7],
     img: '11-ovci-farmarsky-syr.svg', photo: '/assets/img/syry/foto/ovci-farmarsky-syr.jpg',
     text: 'Má jemnou slanost a máslový základ. Při zrání ho chrání voskový obal.',
     fact: '',
@@ -110,7 +111,7 @@ export const CHEESES = [
     fact: '',
   },
   {
-    id: 'kozi-syr-s-lanyzem', name: 'Kozí sýr s lanýžem', milk: 'kozi', countries: ['nl'], price: 99, allergens: [7, 8],
+    id: 'kozi-syr-s-lanyzem', name: 'Kozí sýr s lanýžem', milk: 'kozi', countries: ['it'], price: 99, allergens: [7, 8],
     img: '16-kozi-syr-s-lanyzem.svg', photo: '/assets/img/syry/foto/kozi-syr-s-lanyzem.jpg',
     text: 'Jemná gurmánská delikatesa. Má krásně vyváženou chuť.',
     fact: 'Lanýž je vzácná houba, která roste pod zemí.',
