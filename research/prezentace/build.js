@@ -1,4 +1,5 @@
 // La Dobrota — prezentace „Proč vzít na veletrh právě nás“ (9 slidů, černá a zlatá).
+// Texty na slidech odpovídají verzi, kterou tým upravil v PowerPointu (09. 12. 2026).
 // Animace a přechody doplní animate.py podle souboru anim.json, který tenhle skript zapíše.
 const path = require('path');
 const fs = require('fs');
@@ -52,7 +53,6 @@ async function icon(Comp, hex) {
   pres.defineSlideMaster({
     title: 'UVOD', background: { color: BG },
     objects: [
-      { placeholder: { options: { name: 'title', type: 'title', x: 1.2, y: 5.25, w: 10.93, h: 0.95, align: 'center', valign: 'middle', fontSize: 40, color: IVORY, margin: 0 }, text: '' } },
       { placeholder: { options: { name: 'body', type: 'body', x: 1.2, y: 6.2, w: 10.93, h: 0.45, align: 'center', valign: 'middle', fontSize: 15, color: GOLD, charSpacing: 6, margin: 0 }, text: '' } },
     ],
   });
@@ -104,9 +104,8 @@ async function icon(Comp, hex) {
   pres.addSection({ title: 'Úvod' });
   let s = add('UVOD', 'Úvod');
   s.addImage({ path: path.join(IMG, 'logo.png'), x: 4.57, y: 0.55, w: 4.2, h: 4.42, objectName: 'Logo La Dobrota', altText: 'Logo La Dobrota – sýrárna: bochník sýra a dvě včelky' });
-  s.addText('Kdo z vás dnes měl sýr?', { placeholder: 'title' });
   s.addText('LA DOBROTA · SÝRÁRNA Z MOSTU', { placeholder: 'body', bullet: false });
-  cue('zoom', ['Logo La Dobrota'], 700); cue('rise', ['@title'], 450); cue('wipe', ['@body']);
+  cue('zoom', ['Logo La Dobrota'], 700); cue('wipe', ['@body']);
   s.addNotes('Kdo z vás dnes měl sýr? Na chlebu, na pizze, jen tak z lednice?\n(počkat na ruce)\nSkoro všichni. A kdo z vás ví, odkud ten sýr byl?\n(pauza)\nPřesně proto jsme tady. Jsme La Dobrota, sýrárna z Mostu.');
 
   // ---------- 2 · Kdo jsme ----------
@@ -133,7 +132,7 @@ async function icon(Comp, hex) {
   // ---------- 3 · Co už máme hotové ----------
   pres.addSection({ title: 'Co máme' });
   s = add('OBSAH', 'Co máme');
-  head(s, 'CO UŽ MÁME HOTOVÉ', 'Přišli jsme s hotovou firmou');
+  head(s, 'CO UŽ MÁME HOTOVÉ', 'Jak jsme na tom s přípravou?');
   const done = [
     [pi.PiIdentificationCardLight, 'Logo a vizitky', 'Černá a zlatá, bochník sýra a dvě včelky.'],
     [pi.PiGlobeLight, 'Web', 'Funguje na telefonu i na počítači a je na něm celá nabídka.'],
@@ -190,7 +189,7 @@ async function icon(Comp, hex) {
   s = add('OBSAH', 'Proč my');
   head(s, 'PROČ ZROVNA MY', 'Tři důvody, proč vzít právě nás');
   const why = [
-    ['01', 'Jsme připravení', 'Logo, vizitky i web už máme hotové. Co jiní teprve plánují, my můžeme ukázat.'],
+    ['01', 'Jsme připravení', 'Logo, vizitky i web už máme hotové.'],
     ['02', 'Jsme vidět', 'Černá a zlatá, bochník sýra a dvě včelky. Náš stánek nikdo nepřehlédne.'],
     ['03', 'Jsme tým', 'Je nás dvanáct a každý ví, co má na starosti.'],
   ];
@@ -208,8 +207,8 @@ async function icon(Comp, hex) {
   s = add('OBSAH', 'Proč my');
   head(s, 'NÁŠ STÁNEK', 'Jak se budeme prezentovat?');
   const cols = [
-    [pi.PiStorefrontLight, 'Stánek', 'Černá a zlatá, stejně jako naše vizitky a web. Kdo uvidí jedno, pozná i druhé.'],
-    [pi.PiTShirtLight, 'Tým', 'Všichni celí v černém, na tričku malé logo La Dobrota. Každý ví, co říct.'],
+    [pi.PiStorefrontLight, 'Stánek', 'Černá a zlatá, stejně jako naše vizitky a web.'],
+    [pi.PiTShirtLight, 'Tým', 'Všichni celí v černém, na tričku malé logo La Dobrota.'],
     [pi.PiDeviceTabletLight, 'Web', 'Poběží na tabletu přímo na stánku. 3D sýr i mapu si každý vyzkouší na místě.'],
   ];
   for (let i = 0; i < cols.length; i++) {

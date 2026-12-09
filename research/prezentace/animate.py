@@ -129,6 +129,15 @@ for name in sorted((n for n in names if re.fullmatch(r"ppt/slides/slide\d+\.xml"
     last = max(at + FX[fx][2] for fx, at, _ in cues)
     report.append(f"slide {no}: {len(used)}/{len(order)} objects, {len(cues)} cues, done after {last / 1000:.1f} s")
 
+# pptxgenjs writes the local file path of a layout picture into its description; drop it
+for n in names:
+    if re.fullmatch(r"ppt/slide(Layouts|Masters)/[^/]+\.xml", n):
+        fp = os.path.join(work, n)
+        x = open(fp, encoding="utf-8").read()
+        y = re.sub(r' descr="/[^"]*"', ' descr=""', x)
+        if y != x:
+            open(fp, "w", encoding="utf-8").write(y)
+
 tmp = deck + ".tmp"
 with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
     for n in names:
