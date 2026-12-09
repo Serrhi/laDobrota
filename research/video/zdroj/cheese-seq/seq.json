@@ -1,0 +1,21 @@
+{
+ "fps": 30,
+ "width": 1400,
+ "height": 1050,
+ "frames": 360,
+ "alpha": true,
+ "intro": [
+  0,
+  59
+ ],
+ "loop": [
+  60,
+  359
+ ],
+ "note": "Frames 60-359 are one seamless full turn (10 s); frame 360 would equal frame 60.",
+ "wedgeBackAt": 270,
+ "wedgeOut": [
+  120,
+  150
+ ]
+}
