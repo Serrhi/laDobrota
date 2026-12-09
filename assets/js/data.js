@@ -22,8 +22,8 @@ export const COUNTRIES = {
 };
 export const COUNTRY_ORDER = ['nl', 'fr', 'ch', 'gb', 'no', 'cz', 'it', 'es'];
 
-// price = katalogová cena s DPH v Kč; photo = cesta k fotce (když je prázdná, použije se ilustrace img)
-// Fotografie pocházejí z www.syrydomu.cz.
+// price = katalogová cena s DPH v Kč za 100 g; photo = cesta k fotce (když je prázdná, použije se ilustrace img)
+// Fotografie pocházejí z www.syrydomu.cz, karamelový sýr z našeho katalogu.
 export const CHEESES = [
   {
     id: 'syr-s-vlasskymi-orechy', name: 'Sýr s vlašskými ořechy', milk: 'kravske', countries: ['nl'], price: 69, allergens: [7, 8],
@@ -74,9 +74,9 @@ export const CHEESES = [
     fact: 'Oka vznikají při zrání: bakterie uvolňují oxid uhličitý a bublinky v těstě zůstanou.',
   },
   {
-    id: 'karamelovy-syr-brunost', name: 'Karamelový sýr Brunost', milk: 'kravske', countries: ['no'], price: 98, allergens: [7],
-    img: '10-karamelovy-syr-brunost.svg', photo: '/assets/img/syry/foto/karamelovy-syr-brunost.jpg',
-    text: 'Sýr, který chutná jako karamel (a přesto je to sýr). Chuť je sladká, lehce slaná.',
+    id: 'karamelovy-syr', name: 'Karamelový sýr', milk: 'kravske', countries: ['no'], price: 89, allergens: [7],
+    img: '10-karamelovy-syr.svg', photo: '/assets/img/syry/foto/karamelovy-syr.jpg',
+    text: 'Sýr s lehce sladkou i slanou chutí.',
     fact: 'Vyrábí se dlouhým vařením syrovátky se smetanou, při kterém mléčný cukr zkaramelizuje.',
   },
   {
@@ -117,6 +117,25 @@ export const CHEESES = [
   },
 ];
 
+// Medy z katalogu: price = katalogová cena s DPH v Kč za balení (pack).
+export const HONEYS = [
+  {
+    id: 'kvetovy-med', name: 'Květový med', price: 270, pack: '1000 g', photo: '/assets/img/medy/kvetovy.jpg',
+    text: 'Vzniká ze sladkého nektaru květů rostlin. Obsahuje více jednoduchých cukrů a rychleji krystalizuje.',
+    fact: 'Krystalizace je u medu přirozená. Ztuhlý med stačí pomalu zahřát ve vodní lázni, nejvýš na 40 °C.',
+  },
+  {
+    id: 'medovicovy-med', name: 'Medovicový med', price: 295, pack: '1000 g', photo: '/assets/img/medy/medovicovy.jpg',
+    text: 'Vzniká z medovice na stromech, jako jsou smrky nebo jedle. Má tmavší barvu, výraznější chuť a vyšší obsah minerálů.',
+    fact: 'Medovice je sladká šťáva, kterou na jehličí a listech zanechává hmyz sající mízu stromů. Včely ji sbírají stejně jako nektar.',
+  },
+  {
+    id: 'smiseny-med', name: 'Smíšený med', price: 270, pack: '1000 g', photo: '/assets/img/medy/smiseny.jpg',
+    text: 'Jde o kombinaci květového a medovicového medu v různých poměrech.',
+    fact: 'Na jeden kilogram medu musí včely navštívit několik milionů květů.',
+  },
+];
+
 // Tým: doplňte jméno, funkci a případně cestu k fotce (např. '/assets/img/tym/jana.jpg').
 // Prázdná položka se na webu ukáže jako „Představíme se brzy“.
 export const TEAM = [
@@ -150,6 +169,7 @@ export const CONTACT = {
 export const cheeseImg = (c) => c.photo || `/assets/img/syry/${c.img}`;
 // Obrázek sýra jako HTML: fotka dostane světlou podložku, ilustrace zůstane průhledná.
 export const cheesePic = (c, cls = '') => `<span class="pic ${cls}${c.photo ? ' pic--photo' : ''}"><img src="${esc(cheeseImg(c))}" alt="" width="640" height="480" loading="lazy"></span>`;
+export const priceText = (c) => `${c.price} Kč / 100 g`;
 export const cheeseById = (id) => CHEESES.find((c) => c.id === id);
 export const cheesesFrom = (country) => CHEESES.filter((c) => c.countries.includes(country));
 export const allergenText = (c) => c.allergens.map((a) => `${ALLERGENS[a]} (${a})`).join(', ');

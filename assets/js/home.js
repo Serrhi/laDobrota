@@ -47,7 +47,7 @@ if (canvas && canvas.getContext) {
 const taste = document.getElementById('taste');
 if (taste) {
   const chips = [...document.querySelectorAll('[data-milk]')];
-  const featured = { kravske: 'karamelovy-syr-brunost', ovci: 'pecorino-s-pistaciemi', kozi: 'kozi-syr-s-medem' };
+  const featured = { kravske: 'karamelovy-syr', ovci: 'pecorino-s-pistaciemi', kozi: 'kozi-syr-s-medem' };
   const state = { milk: 'kravske', i: 0 };
   const list = () => CHEESES.filter((c) => c.milk === state.milk);
   const el = (sel) => taste.querySelector(sel);
@@ -61,7 +61,7 @@ if (taste) {
     el('.eyebrow').textContent = `${MILK[c.milk].from} · ${countryNames(c)}`;
     el('.taste__name').textContent = c.name;
     el('.taste__text').textContent = c.text;
-    el('.taste__tags').replaceChildren(...[`${state.i + 1} / ${all.length}`, ...c.countries.map((k) => COUNTRIES[k].name), `${c.price} Kč`].map((t) => {
+    el('.taste__tags').replaceChildren(...[`${state.i + 1} / ${all.length}`, ...c.countries.map((k) => COUNTRIES[k].name), `${c.price} Kč / 100 g`].map((t) => {
       const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; return s;
     }));
     el('.taste__link').href = `/syry/#${c.id}`;

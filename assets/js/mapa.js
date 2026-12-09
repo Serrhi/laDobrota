@@ -22,7 +22,7 @@ function select(key, animate = true) {
   info.querySelector('.mapinfo__name').textContent = COUNTRIES[key].name;
   info.querySelector('.mapinfo__list').innerHTML = list.map((c, i) => `<li data-i="${i}"><a class="row" href="/syry/#${c.id}">
     ${cheesePic(c, 'row__pic')}
-    <span><span class="row__name">${esc(c.short || c.name)}</span><span class="row__milk">${MILK[c.milk].adj} sýr · ${c.price} Kč</span></span></a></li>`).join('');
+    <span><span class="row__name">${esc(c.short || c.name)}</span><span class="row__milk">${MILK[c.milk].adj} sýr · ${c.price} Kč / 100 g</span></span></a></li>`).join('');
   info.querySelectorAll('li').forEach((li) => li.style.setProperty('--i', li.dataset.i));
   info.querySelector('.link-arrow').href = `/syry/?zeme=${key}`;
   info.querySelector('.link-arrow span').textContent = `Všechny sýry ${COUNTRIES[key].from}`;

@@ -54,3 +54,40 @@
 9. **Fancy Gouda убрана с сайта** по решению владельца (02. 12. 2026): на сайте 15 сыров. В таблице выше она оставлена как запись с исходных листов.
 
 Если что-то из этого неверно, правится в одном файле: `assets/js/data.js`.
+
+## Каталог из Canva (09. 12. 2026)
+
+Владелец прислал готовый каталог «český katalog» в Canva (11 страниц: обложка, слово директора, содержание, сыры, мёды, контакты). Текст и цены взяты из него как есть; исходные картинки мёдов и карамельного сыра лежат в `research/katalog-canva/`.
+
+### Что изменено на сайте по этому каталогу
+
+1. **Karamelový sýr** — название теперь без «Brunost», цена 89 Kč / 100 g (на рукописном листе было 98 Kč), описание «Sýr s lehce sladkou i slanou chutí.», фото из каталога. Адрес карточки: `/syry/#karamelovy-syr`.
+2. **Мёды** — новая страница `/medy/`, данные в списке `HONEYS` в `assets/js/data.js`:
+
+| Název | Cena s DPH | Popis |
+| --- | --- | --- |
+| Květový med | 270 Kč / 1000 g | Vzniká ze sladkého nektaru květů rostlin. Obsahuje více jednoduchých cukrů a rychleji krystalizuje. |
+| Medovicový med | 295 Kč / 1000 g | Vzniká z medovice na stromech, jako jsou smrky nebo jedle. Má tmavší barvu, výraznější chuť a vyšší obsah minerálů. |
+| Smíšený med | 270 Kč / 1000 g | Jde o kombinaci květového a medovicového medu v různých poměrech. |
+
+   Строки «Víš, že…» у мёдов написаны для сайта (кристаллизация, что такое medovice, сколько цветов нужно на килограмм), в каталоге их нет.
+3. **Цены сыров** на сайте теперь с единицей «Kč / 100 g», как в каталоге.
+
+### Расхождения каталога с сайтом, которые НЕ тронуты (ждут решения владельца)
+
+| Сыр | В каталоге Canva | На сайте (по рукописным листам) |
+| --- | --- | --- |
+| Kaškaval | флаг Болгарии | Holandsko |
+| Kozí sýr s lanýžem | флаг Италии | Holandsko |
+| Raclette | флаг Франции | Švýcarsko, Francie |
+| Gouda | «Kravská gouda» | «Gouda» |
+| Ementál | «Ementál francouzský», в описании «s praženou strukturou» (похоже на опечатку вместо «pružnou») | «Ementál», «pružnou strukturou» |
+| Ovčí farmářský sýr | «Farmářský sýr» (в разделе Ovčí sýry) | «Ovčí farmářský sýr» |
+
+Если поменять страну у Kaškaval на Болгарию, стран станет девять, и число «8 zemí» придётся менять на сайте, в презентации и в видео.
+
+### Замечания
+
+- На этикетках банок с мёдом в каталоге стоят вымышленные данные пчеловода (Včelařství Novák, Jan Novák, IČ 123 45 678) и вес 950 g, тогда как цена в каталоге указана за 1000 g.
+- В каталоге есть IČ/DIČ фирмы и «слово директора»; на сайт они не добавлялись.
+

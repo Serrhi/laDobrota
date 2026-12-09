@@ -120,7 +120,7 @@ async function icon(Comp, hex) {
     T(s, label, { x, y: 3.5, w: 3.5, h: 0.4, fontSize: 18, color: IVORY, objectName: `Popisek ${n}` });
     cue('rise', names, 260);
   });
-  const tiles = [['gouda', 'Gouda', 'Holandsko'], ['manchego-dop', 'Manchego', 'Španělsko'], ['karamelovy-syr-brunost', 'Brunost', 'Norsko'], ['camembert', 'Camembert', 'Francie'], ['kozi-syr-s-medem', 'Kozí sýr s medem', 'Holandsko']];
+  const tiles = [['gouda', 'Gouda', 'Holandsko'], ['manchego-dop', 'Manchego', 'Španělsko'], ['karamelovy-syr', 'Karamelový sýr', 'Norsko'], ['camembert', 'Camembert', 'Francie'], ['kozi-syr-s-medem', 'Kozí sýr s medem', 'Holandsko']];
   clock += 150;
   tiles.forEach(([file, name, land], i) => {
     const x = 0.7 + i * 2.4325;
@@ -183,7 +183,7 @@ async function icon(Comp, hex) {
     const names = await disc(s, answer[i][0], 6.55, y, 0.95, answer[i][1]);
     row(s, names, answer[i][1], answer[i][2], 7.8, y + 0.02, 4.8);
   }
-  s.addNotes('Tak co vám vyšlo? Gouda? Manchego? Karamelový Brunost?\n(nechat pár lidí odpovědět)\nA teď si všimněte, co se stalo. Před minutou jste nás neznali. Teď víte, jaký sýr jste, a pamatujete si nás.\nU stánku na veletrhu máte na člověka pár vteřin. Leták vyhodí. Ale kvíz si zahraje a s výsledkem přijde k nám.\nTo je rozdíl mezi stánkem, kolem kterého se projde, a stánkem, u kterého se stojí fronta.');
+  s.addNotes('Tak co vám vyšlo? Gouda? Manchego? Karamelový sýr?\n(nechat pár lidí odpovědět)\nA teď si všimněte, co se stalo. Před minutou jste nás neznali. Teď víte, jaký sýr jste, a pamatujete si nás.\nU stánku na veletrhu máte na člověka pár vteřin. Leták vyhodí. Ale kvíz si zahraje a s výsledkem přijde k nám.\nTo je rozdíl mezi stánkem, kolem kterého se projde, a stánkem, u kterého se stojí fronta.');
 
   // ---------- 6 · Proč zrovna my ----------
   pres.addSection({ title: 'Proč my' });

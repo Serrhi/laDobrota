@@ -13,9 +13,11 @@ SITE = "https://ladobrota.pages.dev"
 # soubor s obsahem, výstup, adresa, titulek, popis, skript stránky
 PAGE_LIST = [
     ("index.html", "index.html", "/", "La Dobrota – sýrárna | Dobrota, která zraje",
-     "La Dobrota je studentská fiktivní firma z Mostu. Patnáct sýrů z osmi zemí Evropy, otočný 3D bochník, mapa sýrů a sýrový kvíz.", "home.js"),
+     "La Dobrota je studentská fiktivní firma z Mostu. Patnáct sýrů z osmi zemí Evropy a tři medy, otočný 3D bochník, mapa sýrů a sýrový kvíz.", "home.js"),
     ("syry.html", "syry/index.html", "/syry/", "Naše sýry – La Dobrota",
      "Katalog sýrárny La Dobrota: patnáct kravských, ovčích a kozích sýrů. U každého chuť, původ, alergeny a katalogová cena.", "syry.js"),
+    ("medy.html", "medy/index.html", "/medy/", "Naše medy – La Dobrota",
+     "Medy sýrárny La Dobrota: květový, medovicový a smíšený. U každého, z čeho vzniká, čím se liší a katalogová cena.", "medy.js"),
     ("mapa.html", "mapa/index.html", "/mapa/", "Mapa sýrů – La Dobrota",
      "Interaktivní mapa Evropy: klikni na zemi a zjisti, které sýry z ní sýrárna La Dobrota nabízí.", "mapa.js"),
     ("kviz.html", "kviz/index.html", "/kviz/", "Sýrový kvíz – La Dobrota",
@@ -59,6 +61,7 @@ HEAD = """<!doctype html>
     <nav class="nav" id="menu" aria-label="Hlavní menu">
       <a href="/">Domů</a>
       <a href="/syry/">Naše sýry</a>
+      <a href="/medy/">Medy</a>
       <a href="/mapa/">Mapa sýrů</a>
       <a href="/o-nas/">O nás</a>
       <a class="btn btn--gold btn--sm" href="/kviz/">Sýrový kvíz</a>
@@ -84,6 +87,7 @@ FOOT = """</main>
       <h2>Web</h2>
       <ul>
         <li><a href="/syry/">Naše sýry</a></li>
+        <li><a href="/medy/">Naše medy</a></li>
         <li><a href="/mapa/">Mapa sýrů</a></li>
         <li><a href="/kviz/">Sýrový kvíz</a></li>
         <li><a href="/o-nas/">O nás a kontakt</a></li>

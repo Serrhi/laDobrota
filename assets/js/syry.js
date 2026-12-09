@@ -32,7 +32,7 @@ function card(c, i) {
           <span class="card__meta">
             <span class="card__row"><b>Původ</b><span>${esc(countryNames(c))}</span></span>
             <span class="card__row"><b>Alergeny</b><span>${esc(allergenText(c))}</span></span>
-            <span class="card__row"><b>Cena s DPH</b><span class="price">${c.price} Kč</span></span>
+            <span class="card__row"><b>Cena s DPH</b><span class="price">${c.price} Kč<small> / 100 g</small></span></span>
           </span>
         </span>
       </span>

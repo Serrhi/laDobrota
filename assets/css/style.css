@@ -285,6 +285,12 @@ button { font: inherit; color: inherit; }
 .card__meta .price { font-family: var(--serif); font-weight: 600; font-size: 25px; line-height: 1; }
 .card.is-enter { animation: rise 0.5s var(--ease) both; animation-delay: calc(var(--i, 0) * 35ms); }
 .note { margin-top: 28px; font-size: 14px; color: var(--muted); }
+.card__meta .price small { font-family: var(--sans, inherit); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+/* medy: tři karty vedle sebe, na domovské stránce tři sklenice */
+@media (min-width: 900px) { .cards--three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 960px; } }
+.jars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.4vw, 16px); padding: clamp(12px, 2vw, 22px); border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel-deep); transition: border-color 0.3s, transform 0.5s var(--ease); }
+.jars:hover { border-color: var(--gold); transform: scale(1.015); }
+.jars .pic { aspect-ratio: 3 / 4; border-radius: 14px; }
 @media (max-width: 599px) {
   .cards { gap: 14px; }
   .card__front { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: 16px; row-gap: 4px; padding: 18px; }
