@@ -159,6 +159,7 @@ button { font: inherit; color: inherit; }
 .stage__view.is-dragging { cursor: grabbing; }
 .stage__view::before { content: ''; position: absolute; inset: 8% 4% 2%; border-radius: 50%; background: radial-gradient(closest-side, rgba(209, 175, 100, 0.2), rgba(209, 175, 100, 0) 72%); pointer-events: none; }
 .stage__view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage__marks { pointer-events: none; }
 .stage__fallback { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
 .stage__view.is-live .stage__fallback { display: none; }
 .stage__view.is-over-spot { cursor: pointer; }

@@ -27,15 +27,20 @@ if (canvas && canvas.getContext) {
     replay(tabs[i], 'is-pop');
     if (cheese) cheese.select(i, turn);
   };
-  cheese = createCheese(canvas, {
-    host: stage,
-    markers: FACTS,
-    onPick: (i) => show(i, false),
-    onWedge(open) { cut.textContent = open ? 'Vrátit dílek' : 'Ukrojit dílek'; cut.setAttribute('aria-pressed', String(open)); },
-  });
-  stage.classList.add('is-live');
+  try {
+    cheese = createCheese(canvas, {
+      host: stage,
+      markers: FACTS,
+      onPick: (i) => show(i, false),
+      onWedge(open) { cut.textContent = open ? 'Vrátit dílek' : 'Ukrojit dílek'; cut.setAttribute('aria-pressed', String(open)); },
+    });
+    stage.classList.add('is-live');
+    cut.addEventListener('click', () => cheese.toggleWedge());
+  } catch (err) {
+    // prohlížeč neumí 3D grafiku: zůstane obrázek loga a fakta fungují dál
+    cut.hidden = true;
+  }
   tabs.forEach((btn, i) => btn.addEventListener('click', () => show(i, true)));
-  cut.addEventListener('click', () => cheese.toggleWedge());
 }
 
 // ----- výběr sýra podle mléka -----

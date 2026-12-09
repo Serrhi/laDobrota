@@ -31,6 +31,12 @@
 python3 tools/build.py
 ```
 
+3D-сыр на главной собран на three.js. Исходники лежат в `tools/src/` (`cheese-scene.js` — сама модель и свет, `cheese3d.js` — вращение, цифры и кнопка), готовый файл — `assets/js/cheese3d.js`. После правки исходников его нужно пересобрать (нужны `three` и `esbuild` из npm):
+
+```bash
+sh tools/build-cheese.sh
+```
+
 Правки в `assets/` (данные, стили, скрипты) пересборки не требуют.
 
 ## Как выложить
