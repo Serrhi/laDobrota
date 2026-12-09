@@ -4,6 +4,7 @@
 Spuštění z kořene repozitáře:  python3 tools/build.py
 Výsledné soubory (index.html, syry/index.html, …) se ukládají do repozitáře a nasazují se tak, jak jsou.
 """
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,7 +49,7 @@ HEAD = """<!doctype html>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v={css}">
 <script src="/assets/js/boot.js"></script>
 <script type="module" src="/assets/js/site.js"></script>{script}
 </head>
@@ -103,10 +104,12 @@ FOOT = """</main>
 
 
 def main():
+    # otisk stylů v adrese: po nahrání nové verze si prohlížeč nikdy nenechá staré styly
+    css = hashlib.md5((ROOT / "assets" / "css" / "style.css").read_bytes()).hexdigest()[:8]
     for src, out, path, title, desc, script in PAGE_LIST:
         body = (PAGES / src).read_text(encoding="utf-8")
         tag = f'\n<script type="module" src="/assets/js/{script}"></script>' if script else ""
-        html = HEAD.format(title=title, desc=desc, site=SITE, path=path, script=tag) + body.rstrip() + "\n" + FOOT
+        html = HEAD.format(title=title, desc=desc, site=SITE, path=path, script=tag, css=css) + body.rstrip() + "\n" + FOOT
         target = ROOT / out
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")

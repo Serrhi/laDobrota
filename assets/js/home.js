@@ -37,7 +37,7 @@ if (canvas && canvas.getContext) {
     stage.classList.add('is-live');
     cut.addEventListener('click', () => cheese.toggleWedge());
   } catch (err) {
-    // prohlížeč neumí 3D grafiku: zůstane obrázek loga a fakta fungují dál
+    // prohlížeč neumí 3D grafiku: zůstane obrázek bochníku a fakta fungují dál
     cut.hidden = true;
   }
   tabs.forEach((btn, i) => btn.addEventListener('click', () => show(i, true)));

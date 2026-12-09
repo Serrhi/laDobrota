@@ -1,10 +1,11 @@
 // La Dobrota — 3D bochník sýra (three.js). Čistá scéna bez ovládání:
 // createCheeseScene(canvas) vrátí objekt s draw({yaw, pitch, wedge, zoom}), který vykreslí jeden snímek.
-// Díry jsou opravdové prohlubně: maska ve stencil bufferu vyřízne povrch a do otvoru se vykreslí miska.
+// Díry jsou opravdové prohlubně vyříznuté přímo v shaderu materiálu (viz withHoles níže).
 import * as THREE from 'three';
 
 export const REST = 0.2;    // vysunutí dílku v klidu
-export const OPEN = 0.56;   // vysunutí po „ukrojení“
+export const OPEN = 0.46;   // vysunutí po „ukrojení“
+const DIST = 5.35;           // vzdálenost kamery (pevná)
 export const WEDGE_AT = Math.PI / 2;
 const TAU = Math.PI * 2;
 const R = 1, H = 0.56, GAP = 0.86, BEVEL = 0.05;
@@ -87,8 +88,47 @@ function sector(a0, a1) {
   return { rind, cut };
 }
 
+// Materiál, který ve fragment shaderu vyřízne díry: každá díra je koule (střed + poloměr) v souřadnicích kusu.
+// Povrch uvnitř koule se nevykreslí a otvorem je vidět miska téže koule. Žádný stencil ani triky s hloubkou,
+// takže to vypadá stejně na každé grafické kartě a díry nikdy „neprosvítají“ přes jiné části sýra.
+const MAX_HOLES = 20;
+function withHoles(mat, holes, rim) {
+  const list = [];
+  for (let k = 0; k < MAX_HOLES; k++) list.push(holes[k] ? holes[k].clone() : new THREE.Vector4(0, 0, 0, -1));
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uHoles = { value: list };
+    sh.uniforms.uRim = { value: rim };
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vLocal;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLocal = position;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>\nvarying vec3 vLocal;\nuniform vec4 uHoles[${MAX_HOLES}];\nuniform vec3 uRim;\nfloat holeDist() { float d = 1e3; for (int i = 0; i < ${MAX_HOLES}; i++) { if (uHoles[i].w > 0.0) d = min(d, length(vLocal - uHoles[i].xyz) - uHoles[i].w); } return d; }`)
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat hd = holeDist();\nif (hd < 0.0) discard;')
+      // okraj díry: poslední pixel povrchu plynule přejde do barvy misky, takže hrana není zubatá
+      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.rgb = mix(uRim, gl_FragColor.rgb, smoothstep(0.0, 1.5 * fwidth(hd), hd));');
+  };
+  mat.customProgramCacheKey = () => 'cheese-holes';
+  return mat;
+}
+// Miska díry: vnitřek koule. Části, které by trčely ven z bochníku, se zahodí.
+function pitMaterial(color) {
+  const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.9, metalness: 0, side: THREE.BackSide });
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vPiece;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPiece = (modelMatrix * vec4(position, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vPiece;\nuniform mat4 uPieceInv;')
+      .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\nvec3 pp = (uPieceInv * vec4(vPiece, 1.0)).xyz;\nif (length(pp.xz) > ${R.toFixed(3)} + 0.0005 || abs(pp.y) > ${(H / 2).toFixed(3)} + 0.0005) discard;`);
+    sh.uniforms.uPieceInv = mat.userData.inv;
+  };
+  mat.customProgramCacheKey = () => 'cheese-pit';
+  mat.userData.inv = { value: new THREE.Matrix4() };
+  return mat;
+}
+
 export function createCheeseScene(canvas, opts = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, stencil: true, preserveDrawingBuffer: Boolean(opts.preserve) });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: Boolean(opts.preserve) });
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -97,56 +137,46 @@ export function createCheeseScene(canvas, opts = {}) {
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
+  const camera = new THREE.PerspectiveCamera(26, 1, 1, 20);
   scene.add(new THREE.HemisphereLight(0xffe9b8, 0x2a1a04, 0.75));
   const key = new THREE.DirectionalLight(0xfff2d8, 3.3); key.position.set(-3.4, 5.2, 3.2); scene.add(key);
-  key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02; key.shadow.radius = 5;
-  Object.assign(key.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: 1, far: 14 });
+  key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.012; key.shadow.radius = 3;
+  Object.assign(key.shadow.camera, { left: -1.75, right: 1.75, top: 1.75, bottom: -1.75, near: 3, far: 11 });
   const fill = new THREE.DirectionalLight(0xffcf8a, 0.55); fill.position.set(4, 1.2, 2.5); scene.add(fill);
   const rim = new THREE.DirectionalLight(0xffc35a, 1.7); rim.position.set(2.5, 2.0, -4.5); scene.add(rim);
 
   const pasteColor = new THREE.Color(0xf7cf5e), pitColor = new THREE.Color(0xa86c10);
-  const matBase = { roughness: 0.58, metalness: 0, stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: 0 };
-  const matRind = new THREE.MeshStandardMaterial({ ...matBase, vertexColors: true });
-  const matPaste = new THREE.MeshStandardMaterial({ ...matBase, color: pasteColor, roughness: 0.7 });
-  const matDepth = new THREE.MeshBasicMaterial({ colorWrite: false });
-  const matPit = (id) => new THREE.MeshStandardMaterial({ color: pitColor, roughness: 0.85, side: THREE.BackSide, depthTest: false, depthWrite: false, stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: id });
-  const matMask = (id) => new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, stencilRef: id, stencilZPass: THREE.ReplaceStencilOp });
-
+  const rimColor = new THREE.Color(0x8a5208);                 // barva hrany díry (už ve výstupním prostoru)
   const root = new THREE.Group(); scene.add(root);
-  let holeId = 0;
   const up = new THREE.Vector3(0, 1, 0);
-  const discGeo = new THREE.CircleGeometry(1, 40);            // maska otvoru (míří +Z)
-  const bowlGeo = new THREE.SphereGeometry(1, 28, 14, 0, TAU, Math.PI / 2, Math.PI / 2);   // spodní polokoule
-
-  function addHole(parent, center, normal, radius) {
-    holeId += 1;
-    const n = normal.clone().normalize();
-    const mask = new THREE.Mesh(discGeo, matMask(holeId));
-    mask.position.copy(center).addScaledVector(n, 0.0015);
-    mask.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
-    mask.scale.setScalar(radius); mask.renderOrder = 1; parent.add(mask);
-    const bowl = new THREE.Mesh(bowlGeo, matPit(holeId));
-    bowl.position.copy(center);
-    bowl.quaternion.setFromUnitVectors(up, n);
-    bowl.scale.set(radius * 1.03, radius * 0.72, radius * 1.03); bowl.renderOrder = 3; parent.add(bowl);
-  }
+  const bowlGeo = new THREE.SphereGeometry(1, 32, 16, 0, TAU, Math.PI / 2, Math.PI / 2);   // polokoule mířící dovnitř (−Y)
+  const pieces = [];
 
   function piece(a0, a1, topHoles, sideHoles) {
     const g = new THREE.Group();
     const { rind, cut } = sector(a0, a1);
-    for (const [geo, mat] of [[rind, matRind], [cut, matPaste]]) {
-      const pre = new THREE.Mesh(geo, matDepth); pre.renderOrder = 0; g.add(pre);
-      const col = new THREE.Mesh(geo, mat); col.renderOrder = 2; col.castShadow = true; col.receiveShadow = true; g.add(col);
-    }
-    for (const h of topHoles) addHole(g, new THREE.Vector3(Math.cos(h.t) * h.r, H / 2, Math.sin(h.t) * h.r), up, h.s);
-    for (const h of sideHoles) {
-      const n = new THREE.Vector3(Math.cos(h.t), 0, Math.sin(h.t));
-      addHole(g, n.clone().multiplyScalar(R).setY(h.y), n, h.s);
-    }
+    // seznam děr tohoto kusu: střed na povrchu, normála ven, poloměr
+    const holes = [];
+    for (const h of topHoles) holes.push({ c: new THREE.Vector3(Math.cos(h.t) * h.r, H / 2, Math.sin(h.t) * h.r), n: up.clone(), s: h.s });
+    for (const h of sideHoles) { const n = new THREE.Vector3(Math.cos(h.t), 0, Math.sin(h.t)); holes.push({ c: n.clone().multiplyScalar(R).setY(h.y), n, s: h.s }); }
     for (const [a, n] of [[a0, new THREE.Vector3(Math.sin(a0), 0, -Math.cos(a0))], [a1, new THREE.Vector3(-Math.sin(a1), 0, Math.cos(a1))]]) {
-      for (const h of CUT_HOLES) addHole(g, new THREE.Vector3(Math.cos(a) * h.rr, h.y, Math.sin(a) * h.rr), n, h.s);
+      for (const h of CUT_HOLES) holes.push({ c: new THREE.Vector3(Math.cos(a) * h.rr, h.y, Math.sin(a) * h.rr), n: n.clone(), s: h.s });
     }
+    const spheres = holes.map((h) => new THREE.Vector4(h.c.x, h.c.y, h.c.z, h.s));
+    const matRind = withHoles(new THREE.MeshStandardMaterial({ roughness: 0.58, metalness: 0, vertexColors: true }), spheres, rimColor);
+    const matPaste = withHoles(new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0, color: pasteColor }), spheres, rimColor);
+    for (const [geo, mat] of [[rind, matRind], [cut, matPaste]]) {
+      const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; g.add(m);
+    }
+    const matPit = pitMaterial(pitColor);
+    for (const h of holes) {
+      const bowl = new THREE.Mesh(bowlGeo, matPit);
+      bowl.position.copy(h.c);
+      bowl.quaternion.setFromUnitVectors(up, h.n);
+      bowl.scale.setScalar(h.s);
+      g.add(bowl);
+    }
+    pieces.push({ g, inv: matPit.userData.inv });
     return g;
   }
 
@@ -168,13 +198,14 @@ export function createCheeseScene(canvas, opts = {}) {
     Object.assign(state, s);
     root.rotation.y = state.yaw;
     wedge.position.copy(dir).multiplyScalar(state.wedge);
-    // kamera krouží jen ve svislém směru (pitch); vzdálenost se přizpůsobí užšímu plátnu
+    // kamera stojí na místě: bochník se jen otáčí kolem svislé osy. Vzdálenost je zvolená tak,
+    // aby se do záběru vešel i vysunutý dílek, a přizpůsobí se jen užšímu plátnu.
     const fit = Math.max(1, 1.36 / camera.aspect);
-    // vytažený dílek potřebuje víc místa: kamera plynule couvne, osa bochníku zůstává na místě
-    const back = 1 + 0.27 * Math.max(0, state.wedge - REST) / (OPEN - REST);
-    const dist = 4.9 * fit * back / state.zoom;
+    const dist = DIST * fit / state.zoom;
     camera.position.set(0, Math.sin(state.pitch) * dist, Math.cos(state.pitch) * dist);
-    camera.lookAt(0, 0.06, 0);
+    camera.lookAt(0, -0.09, 0);
+    root.updateMatrixWorld(true);
+    for (const p of pieces) p.inv.value.copy(p.g.matrixWorld).invert();
     renderer.render(scene, camera);
   }
 

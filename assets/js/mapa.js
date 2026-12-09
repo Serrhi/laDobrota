@@ -37,7 +37,7 @@ document.addEventListener('click', (e) => {
 });
 
 // mapa se vloží přímo do stránky, aby šlo klikat na jednotlivé země
-fetch('/assets/img/mapa/europa.svg')
+fetch('/assets/img/mapa/europa.svg?v=9')
   .then((r) => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
   .then((svg) => {
     const doc = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;

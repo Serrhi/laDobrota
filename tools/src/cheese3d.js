@@ -24,7 +24,7 @@ export function createCheese(canvas, opts = {}) {
   const st = {
     yaw: reduce ? 0.55 : -2.4, yawTo: reduce ? null : 0.55, vel: 0, pitch: 0.5, hold: false,
     wedge: reduce ? REST : 0, wedgeTo: REST, wedgeVel: 0,
-    zoom: reduce ? 1 : 0.8, intro: reduce ? 1 : 0,
+    zoom: 1, intro: 1,
     dragging: false, lastX: 0, lastY: 0, lastT: 0, moved: 0, idle: 0,
     active: 0, pickedAt: -1e9, hits: [],
     w: 0, h: 0, dpr: 1, visible: true, dirty: true, t: performance.now(),
@@ -97,7 +97,7 @@ export function createCheese(canvas, opts = {}) {
   function resize() {
     const r = canvas.getBoundingClientRect();
     if (!r.width) return;
-    st.dpr = Math.min(2, window.devicePixelRatio || 1);
+    st.dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));   // i na běžném monitoru kreslíme ve dvojnásobném rozlišení: hrany jsou hladké
     st.w = r.width; st.h = r.height;
     scene.resize(r.width, r.height, st.dpr);
     overlay.width = Math.round(r.width * st.dpr); overlay.height = Math.round(r.height * st.dpr);
@@ -120,7 +120,6 @@ export function createCheese(canvas, opts = {}) {
     const k = 3.6 / Math.max(200, st.w);
     const now = performance.now(), dtE = Math.max(0.008, (now - st.lastT) / 1000); st.lastT = now;
     st.yaw += dx * k; st.vel = clamp(dx * k / dtE, -4, 4);          // setrvačnost po puštění, s rozumným stropem
-    if (e.pointerType === 'mouse') st.pitch = clamp(st.pitch + dy * k * 0.4, 0.36, 0.68);
     kick();
   });
   const up = (e) => {
